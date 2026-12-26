@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IFS Client — cliente Minecraft com amigos online, proxy e temas</title>
+<meta name="description" content="IFS Client e um cliente Fabric para Minecraft: fale com quem mais esta usando o IFS em qualquer servidor, troque de proxy na hora de conectar, mude de tema e atualize sozinho. Gratis.">
+<meta property="og:title" content="IFS Client">
+<meta property="og:description" content="Cliente Fabric para Minecraft com amigos online, proxy e atualizacao automatica.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="logo.png">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A121F;
+    --bg-panel: #0F1A2C;
+    --bg-panel-2: #142139;
+    --line: #223250;
+    --blue: #5AC8FA;
+    --blue-deep: #2B6FC9;
+    --gold: #F5C542;
+    --text: #EAF2FF;
+    --dim: #8CA0C2;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.55;
+  }
+  h1,h2,h3,.disp{font-family:'Space Grotesk',sans-serif;}
+  a{color:var(--blue);}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  /* ---- nav ---- */
+  header{
+    position:sticky; top:0; z-index:20;
+    background:rgba(10,18,31,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;}
+  .brand img{width:30px;height:30px;}
+  .tabs{display:flex;gap:28px;}
+  .tabs a{color:var(--dim);text-decoration:none;font-size:15px;font-weight:500;transition:color .15s;}
+  .tabs a:hover{color:var(--text);}
+  .nav-cta{background:var(--blue-deep);color:#fff;padding:9px 18px;border-radius:7px;text-decoration:none;font-weight:600;font-size:14px;}
+  .burger{display:none;background:none;border:none;color:var(--text);font-size:24px;cursor:pointer;}
+
+  /* ---- hero ---- */
+  .hero{padding:88px 0 72px;position:relative;overflow:hidden;}
+  .hero::before{
+    content:"";position:absolute;inset:-20% -10% auto -10%;height:480px;
+    background:radial-gradient(ellipse at 70% 20%, rgba(43,111,201,.28), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.2fr 0.8fr;gap:48px;align-items:center;position:relative;}
+  .eyebrow{color:var(--gold);font-weight:600;font-size:14px;margin:0 0 14px;}
+  .hero h1{font-size:50px;line-height:1.08;margin:0 0 20px;letter-spacing:-.01em;}
+  .hero p.lead{color:var(--dim);font-size:18px;max-width:46ch;margin:0 0 32px;}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:9px;font-weight:600;font-size:15px;text-decoration:none;}
+  .btn-primary{background:var(--blue);color:#06101F;}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text);}
+  .btn-primary:hover{background:#78d6ff;}
+  .btn-ghost:hover{border-color:var(--blue);}
+  .hero-art{display:flex;justify-content:center;}
+  .hero-art svg{width:100%;max-width:320px;filter:drop-shadow(0 20px 50px rgba(43,111,201,.35));}
+
+  .ticks{display:flex;align-items:center;gap:10px;margin:64px 0 40px;color:var(--dim);font-size:13px;}
+  .ticks .line{flex:1;height:1px;background:var(--line);}
+
+  /* ---- features ---- */
+  .features{padding:20px 0 80px;}
+  .section-head{max-width:56ch;margin-bottom:44px;}
+  .section-head h2{font-size:32px;margin:0 0 12px;}
+  .section-head p{color:var(--dim);margin:0;}
+  .feat-list{display:flex;flex-direction:column;gap:0;}
+  .feat{
+    display:grid;grid-template-columns:72px 1fr;gap:22px;
+    padding:28px 0;border-top:1px solid var(--line);
+  }
+  .feat:last-child{border-bottom:1px solid var(--line);}
+  .feat-icon{
+    width:52px;height:52px;border-radius:12px;
+    background:var(--bg-panel-2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .feat h3{margin:0 0 6px;font-size:19px;}
+  .feat p{margin:0;color:var(--dim);font-size:15px;max-width:68ch;}
+  .feat .tag{display:inline-block;margin-top:10px;font-size:12px;color:var(--gold);background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.3);padding:3px 9px;border-radius:5px;}
+
+  /* ---- download ---- */
+  .download{padding:70px 0;background:var(--bg-panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+  .dl-steps{counter-reset:step;}
+  .dl-step{display:grid;grid-template-columns:28px 1fr;gap:14px;margin-bottom:22px;}
+  .dl-step .n{
+    width:28px;height:28px;border-radius:50%;background:var(--bg-panel-2);
+    border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+    font-size:13px;color:var(--blue);font-weight:600;
+  }
+  .dl-step h4{margin:0 0 4px;font-size:15px;}
+  .dl-step p{margin:0;color:var(--dim);font-size:14px;}
+  .req-box{background:var(--bg-panel-2);border:1px solid var(--line);border-radius:12px;padding:24px;}
+  .req-box h4{margin:0 0 14px;font-size:15px;color:var(--gold);}
+  .req-box ul{margin:0;padding-left:18px;color:var(--dim);font-size:14px;}
+  .req-box li{margin-bottom:8px;}
+
+  /* ---- community ---- */
+  .community{padding:80px 0;text-align:center;}
+  .community h2{font-size:30px;margin:0 0 14px;}
+  .community p{color:var(--dim);max-width:52ch;margin:0 auto 32px;}
+  .discord-btn{
+    display:inline-flex;align-items:center;gap:10px;background:#5865F2;color:#fff;
+    padding:14px 28px;border-radius:9px;text-decoration:none;font-weight:600;
+  }
+
+  /* ---- footer ---- */
+  footer{padding:40px 0;border-top:1px solid var(--line);}
+  .foot-grid{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .foot-grid .brand{font-size:15px;}
+  .foot-links{display:flex;gap:22px;}
+  .foot-links a{color:var(--dim);text-decoration:none;font-size:14px;}
+  .foot-links a:hover{color:var(--text);}
+  .fineprint{color:#5d6f8f;font-size:12.5px;margin-top:18px;}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-art{order:-1;max-width:220px;margin:0 auto 20px;}
+    .hero h1{font-size:36px;}
+    .tabs{display:none;}
+    .dl-grid{grid-template-columns:1fr;}
+    .feat{grid-template-columns:48px 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand"><img src="logo.svg" alt=""> IFS Client</div>
+    <div class="tabs">
+      <a href="#recursos">Recursos</a>
+      <a href="#download">Baixar</a>
+      <a href="#comunidade">Comunidade</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <a class="nav-cta" href="#download">Baixar agora</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Cliente Fabric para Minecraft 1.21</p>
+      <h1>Jogue com quem mais usa o IFS, em qualquer servidor.</h1>
+      <p class="lead">O IFS Client junta num so mod o que o seu grupo mais pede: saber quem esta online, ligar por voz, trocar de proxy sem sair do jogo e deixar o cliente se atualizar sozinho.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#download">Baixar o IFS Client</a>
+        <a class="btn btn-ghost" href="#comunidade">Entrar no Discord</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#5AC8FA"/><stop offset="1" stop-color="#2B6FC9"/>
+        </linearGradient></defs>
+        <circle cx="100" cy="100" r="92" fill="#0B1424"/>
+        <circle cx="100" cy="100" r="92" fill="none" stroke="url(#ring)" stroke-width="3"/>
+        <g stroke="#3E6FA8" stroke-width="2">
+          <line x1="100" y1="12" x2="100" y2="24"/><line x1="100" y1="176" x2="100" y2="188"/>
+          <line x1="12" y1="100" x2="24" y2="100"/><line x1="176" y1="100" x2="188" y2="100"/>
+        </g>
+        <path d="M100 48 L134 82 L124 150 L100 172 L76 150 L66 82 Z" fill="none" stroke="#9FD6FF" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M100 60 L120 86 L112 136 L100 150 L88 136 L80 86 Z" fill="#163157"/>
+        <circle cx="92" cy="104" r="4.5" fill="#EAF6FF"/><circle cx="108" cy="104" r="4.5" fill="#EAF6FF"/>
+        <path d="M94 128 L100 136 L106 128" fill="none" stroke="#EAF6FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M100 48 L100 60" stroke="#F5C542" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="100" cy="46" r="4" fill="#F5C542"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="recursos">
+  <div class="wrap">
+    <div class="ticks"><span>RECURSOS</span><div class="line"></div></div>
+    <div class="section-head">
+      <h2>O que o IFS Client faz de verdade</h2>
+      <p>Sem promessa vazia: cada recurso abaixo diz exatamente onde funciona e onde nao funciona.</p>
+    </div>
+    <div class="feat-list">
+      <div class="feat">
+        <div class="feat-icon">🧭</div>
+        <div><h3>Amigos sempre online</h3>
+        <p>Veja quem mais esta com o IFS aberto agora, em qualquer servidor, e ligue por voz na hora. A pessoa so entra na chamada depois de atender.</p></div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🛰️</div>
+        <div><h3>Proxy na tela de conectar</h3>
+        <p>Lista de proxy testada aparece direto na tela de Multijogador. Escolha e use sem precisar abrir nada antes.</p></div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">⬆️</div>
+        <div><h3>Atualiza sozinho</h3>
+        <p>Quando sai uma versao nova, assinada digitalmente, um aviso simples aparece na tela de titulo. Voce decide quando instalar.</p></div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🎨</div>
+        <div><h3>Temas e visual</h3>
+        <p>Troque a cor e o estilo do menu em um toque, direto pelo Hub do mod.</p></div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">💥</div>
+        <div><h3>Vida infinita e TNT Party</h3>
+        <p>Dois modulos de bagunca pro seu proprio mundo singleplayer.</p>
+        <span class="tag">So funciona no seu singleplayer</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="download" id="download">
+  <div class="wrap dl-grid">
+    <div>
+      <div class="section-head" style="margin-bottom:28px;">
+        <h2>Como instalar</h2>
+      </div>
+      <div class="dl-steps">
+        <div class="dl-step"><div class="n">1</div><div><h4>Instale o Fabric Loader</h4><p>Para a versao do Minecraft que voce usa.</p></div></div>
+        <div class="dl-step"><div class="n">2</div><div><h4>Baixe o IFS Client</h4><p>Pegue o arquivo .jar mais recente abaixo.</p></div></div>
+        <div class="dl-step"><div class="n">3</div><div><h4>Coloque na pasta mods</h4><p>Arraste o .jar pra pasta mods da sua instancia Fabric e abra o jogo.</p></div></div>
+      </div>
+      <a class="btn btn-primary" href="#" style="margin-top:8px;">Baixar .jar mais recente</a>
+    </div>
+    <div class="req-box">
+      <h4>Antes de instalar</h4>
+      <ul>
+        <li>Precisa do Fabric Loader instalado primeiro (o IFS Client e um mod Fabric, nao um launcher separado).</li>
+        <li>Os modulos de vida infinita e TNT so fazem efeito no seu proprio mundo singleplayer.</li>
+        <li>O proxy embutido e so pra trocar de IP ao conectar; nao protege sozinho sua privacidade.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="community" id="comunidade">
+  <div class="wrap">
+    <h2>Duvida, sugestao ou bug?</h2>
+    <p>O servidor do Discord e onde as atualizacoes sao avisadas primeiro e onde os bugs reportados viram correcao.</p>
+    <a class="discord-btn" href="#">Entrar no Discord</a>
+  </div>
+</section>
+
+<footer id="contato">
+  <div class="wrap foot-grid">
+    <div class="brand"><img src="logo.svg" alt="" style="width:22px;height:22px;"> IFS Client</div>
+    <div class="foot-links">
+      <a href="#recursos">Recursos</a>
+      <a href="#download">Baixar</a>
+      <a href="#comunidade">Discord</a>
+    </div>
+  </div>
+  <div class="wrap fineprint">
+    IFS Client e um mod independente para Minecraft feito com Fabric. Nao e afiliado a Mojang ou Microsoft.
+  </div>
+</footer>
+
+</body>
+</html>
