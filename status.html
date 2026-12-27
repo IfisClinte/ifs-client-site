@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="assets/logo-user.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important;}</style></noscript>
+
+<title>Status - IFS Client</title>
+<meta name="description" content="Status ao vivo do servidor central do IFS Client: online agora, proxies publicados e downloads.">
+<meta property="og:title" content="Status - IFS Client">
+<meta property="og:description" content="Status ao vivo do servidor central do IFS Client: online agora, proxies publicados e downloads.">
+<meta property="og:image" content="assets/logo-user.png">
+</head>
+<body>
+<header class="site">
+<nav class="wrap">
+<a class="brand" href="/"><img src="assets/logo-user.png" alt=""> IFS Client</a>
+<div class="navlinks"><a class="" href="/">Inicio</a><a class="" href="downloads.html">Downloads</a><a class="" href="modules.html">Modulos</a><a class="" href="changelog.html">Changelog</a><a class="" href="docs.html">Documentacao</a><a class="active" href="status.html">Status</a></div>
+<a class="nav-cta" href="downloads.html">Baixar</a>
+<button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+</nav>
+</header>
+<div class="mobile-panel"><a class="" href="/">Inicio</a><a class="" href="downloads.html">Downloads</a><a class="" href="modules.html">Modulos</a><a class="" href="changelog.html">Changelog</a><a class="" href="docs.html">Documentacao</a><a class="active" href="status.html">Status</a><a href="downloads.html" style="color:var(--blue)">Baixar o IFS Client &rarr;</a></div>
+
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <div class="eyebrow">Status</div>
+    <h1 style="font-size:34px;margin:0 0 10px;">Status do servidor central</h1>
+    <p style="color:var(--dim);max-width:70ch;margin:0 0 24px;">Numeros reais, lidos agora mesmo do servidor central (worker). Nada aqui
+      e estimado - se o servidor central nao estiver configurado ou estiver fora do ar, aparece "indisponivel" em vez de um numero inventado.</p>
+
+    <div id="status-banner" class="card reveal" style="margin-bottom:24px;"></div>
+
+    <div class="grid grid-3">
+      <div class="card stat reveal"><div class="n" id="s-online">—</div><div class="l">online agora</div></div>
+      <div class="card stat reveal"><div class="n" id="s-proxies">—</div><div class="l">proxies publicados</div></div>
+      <div class="card stat reveal"><div class="n" id="s-downloads">—</div><div class="l">downloads (desde o deploy)</div></div>
+    </div>
+
+    <h2 style="font-size:22px;margin:40px 0 16px;">Versao publicada</h2>
+    <table class="clean reveal">
+      <tr><th>Campo</th><th>Valor</th></tr>
+      <tr><td>Versao</td><td data-dl-version>—</td></tr>
+      <tr><td>Tamanho</td><td data-dl-size>—</td></tr>
+      <tr><td>SHA-256</td><td class="mono" data-dl-sha style="font-size:12.5px;">—</td></tr>
+    </table>
+
+    <h2 style="font-size:22px;margin:40px 0 16px;">Painel administrativo</h2>
+    <div class="card reveal">
+      <p style="color:var(--dim);font-size:14.5px;">O painel de publicacao (enviar nova versao, assinar, publicar no GitHub e no
+      servidor central) roda no <b>ifs_atualizador.py</b>, local, no seu Termux/PC - por seguranca ele nao fica exposto num site
+      publico (ninguem alem de voce deveria conseguir publicar uma versao nova do mod). Acesse em
+      <code>http://localhost:8080</code> depois de rodar o atualizador.</p>
+      <a class="btn btn-ghost" href="assets/ifs_atualizador.py" download>⬇ Baixar ifs_atualizador.py</a>
+    </div>
+  </div>
+</section>
+<script>
+wireDownloadButtons();
+ifsConfig().then(async cfg => {
+  const banner = document.getElementById('status-banner');
+  if (!cfg.worker) {
+    banner.innerHTML = '<span class="dot-warn" style="display:inline-block;margin-right:8px;"></span>Servidor central ainda nao configurado em <code>data/config.json</code>.';
+    return;
+  }
+  const s = await ifsStatus(cfg);
+  if (!s) {
+    banner.innerHTML = '<span class="dot-bad" style="display:inline-block;margin-right:8px;"></span>Nao consegui falar com o servidor central agora (' + cfg.worker + ').';
+    return;
+  }
+  banner.innerHTML = '<span class="dot-ok" style="display:inline-block;margin-right:8px;"></span>Servidor central respondendo normalmente.';
+  document.getElementById('s-online').textContent = s.online_agora;
+  document.getElementById('s-proxies').textContent = s.proxies_publicados;
+  document.getElementById('s-downloads').textContent = s.downloads_desde_o_deploy;
+});
+</script>
+
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div class="brand" style="font-size:14px;"><img src="assets/logo-user.png" alt="" style="width:20px;height:20px;"> IFS Client</div>
+    <div class="foot-links">
+      <a href="downloads.html">Downloads</a>
+      <a href="modules.html">Modulos</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="docs.html">Documentacao</a>
+      <a href="status.html">Status</a>
+      <a href="#" id="foot-discord">Discord</a>
+    </div>
+  </div>
+  <div class="wrap fineprint">
+    O SITE IFS CLIENT divulga um mod independente para Minecraft feito com Fabric. Nao e afiliado a Mojang ou Microsoft.
+    Os modulos de bagunca (vida infinita, TNT Party) so fazem efeito no seu proprio mundo singleplayer.
+  </div>
+</footer>
+<script src="assets/main.js"></script>
+<script>
+ifsConfig().then(c => { if (c.discord) document.querySelectorAll('[id^="foot-discord"], .js-discord').forEach(a => a.href = c.discord); });
+</script>
+
+</body>
+</html>

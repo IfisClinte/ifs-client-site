@@ -1,0 +1,359 @@
+[
+ {
+  "id": "Flight",
+  "nome": "Flight",
+  "categoria": "Movimento",
+  "descricao": "Voo por velocidade (estilo Meteor).",
+  "so_singleplayer": false
+ },
+ {
+  "id": "Speed",
+  "nome": "SpeedPlus",
+  "categoria": "Movimento",
+  "descricao": "Velocidade horizontal fixa ao andar.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "Step",
+  "nome": "Step",
+  "categoria": "Movimento",
+  "descricao": "Sobe blocos sem pular (altura de degrau).",
+  "so_singleplayer": false
+ },
+ {
+  "id": "HighJump",
+  "nome": "HighJump",
+  "categoria": "Movimento",
+  "descricao": "Pulo mais alto.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "AirJump",
+  "nome": "AirJump",
+  "categoria": "Movimento",
+  "descricao": "Pula de novo no ar a cada toque no pulo.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "AutoJump",
+  "nome": "AutoJump",
+  "categoria": "Movimento",
+  "descricao": "Pula sozinho ao andar contra um bloco.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "Spider",
+  "nome": "Spider",
+  "categoria": "Movimento",
+  "descricao": "Escala paredes ao andar contra elas.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "FastClimb",
+  "nome": "FastClimb",
+  "categoria": "Movimento",
+  "descricao": "Sobe escadas e trepadeiras mais rapido.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "Jesus",
+  "nome": "Jesus",
+  "categoria": "Movimento",
+  "descricao": "Flutua na agua (segure Shift para afundar).",
+  "so_singleplayer": false
+ },
+ {
+  "id": "Parkour",
+  "nome": "Parkour",
+  "categoria": "Movimento",
+  "descricao": "Pula automaticamente na borda de blocos.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "AntiVoid",
+  "nome": "AntiVoid",
+  "categoria": "Movimento",
+  "descricao": "Impulsiona para cima ao cair no vazio.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "ElytraFly",
+  "nome": "ElytraFly",
+  "categoria": "Movimento",
+  "descricao": "Controla o voo de elitro (W vai, Shift desce).",
+  "so_singleplayer": false
+ },
+ {
+  "id": "AutoWalk",
+  "nome": "AutoWalk",
+  "categoria": "Movimento",
+  "descricao": "Anda para frente sozinho.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "Sneak",
+  "nome": "Sneak",
+  "categoria": "Movimento",
+  "descricao": "Mantem Shift pressionado.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "GUIMove",
+  "nome": "GUIMove",
+  "categoria": "Movimento",
+  "descricao": "Anda com WASD/Espaco com inventario aberto.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "Scaffold",
+  "nome": "Scaffold",
+  "categoria": "Movimento",
+  "descricao": "Coloca blocos sob seus pes enquanto anda.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "LongJump",
+  "nome": "LongJump",
+  "categoria": "Movimento",
+  "descricao": "Salto longo: impulso horizontal ao pular.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "ReverseStep",
+  "nome": "ReverseStep",
+  "categoria": "Movimento",
+  "descricao": "Desce degraus rapidamente.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "NoFall",
+  "nome": "NoFall",
+  "categoria": "Movimento",
+  "descricao": "Evita dano de queda (envia onGround ao servidor).",
+  "so_singleplayer": false
+ },
+ {
+  "id": "EntityControl",
+  "nome": "EntityControl",
+  "categoria": "Movimento",
+  "descricao": "Controla montarias (sela falsa, velocidade, voo).",
+  "so_singleplayer": false
+ },
+ {
+  "id": "KillAura",
+  "nome": "KillAura",
+  "categoria": "Combate",
+  "descricao": "Ataca entidades proximas automaticamente.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "Surround",
+  "nome": "Surround",
+  "categoria": "Combate",
+  "descricao": "Cerca seus pes com obsidiana.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "SelfTrap",
+  "nome": "SelfTrap",
+  "categoria": "Combate",
+  "descricao": "Coloca obsidiana acima da sua cabeca.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "AutoTrap",
+  "nome": "AutoTrap",
+  "categoria": "Combate",
+  "descricao": "Prende o jogador mais proximo com obsidiana.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "AutoWeb",
+  "nome": "AutoWeb",
+  "categoria": "Combate",
+  "descricao": "Coloca teia no jogador mais proximo.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "AutoWeapon",
+  "nome": "AutoWeapon",
+  "categoria": "Combate",
+  "descricao": "Troca para espada/machado ao mirar numa entidade.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "BowSpam",
+  "nome": "BowSpam",
+  "categoria": "Combate",
+  "descricao": "Solta o arco rapido enquanto voce segura o botao de usar.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "CrystalAura",
+  "nome": "CrystalAura",
+  "categoria": "Combate",
+  "descricao": "Coloca e explode End Crystals no alvo.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "Hitboxes",
+  "nome": "Hitboxes",
+  "categoria": "Combate",
+  "descricao": "Aumenta a hitbox de mira das entidades.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "ArmsForward",
+  "nome": "ArmsForward",
+  "categoria": "Visual",
+  "descricao": "Bracos para frente (pose de zumbi).",
+  "so_singleplayer": false
+ },
+ {
+  "id": "AutoClicker",
+  "nome": "AutoClicker",
+  "categoria": "Utilidade",
+  "descricao": "Ataca automaticamente o alvo da mira.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "AntiAFK",
+  "nome": "AntiAFK",
+  "categoria": "Utilidade",
+  "descricao": "Gira a camera e pula de tempos em tempos.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "AutoRespawn",
+  "nome": "AutoRespawn",
+  "categoria": "Utilidade",
+  "descricao": "Renasce automaticamente ao morrer.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "AutoTool",
+  "nome": "AutoTool",
+  "categoria": "Utilidade",
+  "descricao": "Escolhe a melhor ferramenta ao minerar.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "AutoReplenish",
+  "nome": "AutoReplenish",
+  "categoria": "Utilidade",
+  "descricao": "Repoe pilhas da hotbar vindas do inventario.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "EXPThrower",
+  "nome": "EXPThrower",
+  "categoria": "Utilidade",
+  "descricao": "Joga garrafas de XP aos pes (Mending).",
+  "so_singleplayer": false
+ },
+ {
+  "id": "AutoGap",
+  "nome": "AutoGap",
+  "categoria": "Utilidade",
+  "descricao": "Come maca dourada quando a vida estiver baixa.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "Glide",
+  "nome": "Glide",
+  "categoria": "Movimento",
+  "descricao": "Cai devagar (planar), sem dano de queda grande.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "FastFall",
+  "nome": "FastFall",
+  "categoria": "Movimento",
+  "descricao": "Cai mais rapido.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "BunnyHop",
+  "nome": "BunnyHop",
+  "categoria": "Movimento",
+  "descricao": "Pula sem parar enquanto anda.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "Twerk",
+  "nome": "Twerk",
+  "categoria": "Utilidade",
+  "descricao": "Agacha e levanta rapido (so visual).",
+  "so_singleplayer": false
+ },
+ {
+  "id": "Spin",
+  "nome": "Spin",
+  "categoria": "Utilidade",
+  "descricao": "Gira o personagem sem parar (so visual local).",
+  "so_singleplayer": false
+ },
+ {
+  "id": "InfiniteHealth",
+  "nome": "InfiniteHealth",
+  "categoria": "Utilidade",
+  "descricao": "Vida sempre cheia. So funciona de verdade no seu mundo singleplayer.",
+  "so_singleplayer": true
+ },
+ {
+  "id": "TntParty",
+  "nome": "TntParty",
+  "categoria": "Utilidade",
+  "descricao": "Chuva de TNT em cima de voce, por bagunca. So no seu mundo singleplayer.",
+  "so_singleplayer": true
+ },
+ {
+  "id": "Spam",
+  "nome": "Spam",
+  "categoria": "Utilidade",
+  "descricao": "Envia mensagens no chat em intervalos.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "Nuker",
+  "nome": "Nuker",
+  "categoria": "Utilidade",
+  "descricao": "Quebra blocos ao redor automaticamente.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "LiquidFiller",
+  "nome": "LiquidFiller",
+  "categoria": "Utilidade",
+  "descricao": "Tampa agua e lava proximas com blocos.",
+  "so_singleplayer": false
+ },
+ {
+  "id": "NoStatusEffects",
+  "nome": "NoStatusEffects",
+  "categoria": "Utilidade",
+  "descricao": "Remove cegueira e escuridao (visual).",
+  "so_singleplayer": false
+ },
+ {
+  "id": "ChestSwap",
+  "nome": "ChestSwap",
+  "categoria": "Utilidade",
+  "descricao": "Troca peitoral/elitro (um uso; desliga sozinho).",
+  "so_singleplayer": false
+ },
+ {
+  "id": "Hologram",
+  "nome": "Hologram",
+  "categoria": "Visual",
+  "descricao": "Mostra o esquema escolhido no mundo (ciano falta, verde pronto).",
+  "so_singleplayer": false
+ },
+ {
+  "id": "SlowSwing",
+  "nome": "SlowSwing",
+  "categoria": "Visual",
+  "descricao": "Animacao da mao mais lenta (visual).",
+  "so_singleplayer": false
+ }
+]

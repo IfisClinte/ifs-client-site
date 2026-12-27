@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="assets/logo-user.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important;}</style></noscript>
+
+<title>Downloads - IFS Client</title>
+<meta name="description" content="Baixe a versao mais recente do IFS Client, assinada pelo servidor central, e o atualizador do Termux.">
+<meta property="og:title" content="Downloads - IFS Client">
+<meta property="og:description" content="Baixe a versao mais recente do IFS Client, assinada pelo servidor central, e o atualizador do Termux.">
+<meta property="og:image" content="assets/logo-user.png">
+</head>
+<body>
+<header class="site">
+<nav class="wrap">
+<a class="brand" href="/"><img src="assets/logo-user.png" alt=""> IFS Client</a>
+<div class="navlinks"><a class="" href="/">Inicio</a><a class="active" href="downloads.html">Downloads</a><a class="" href="modules.html">Modulos</a><a class="" href="changelog.html">Changelog</a><a class="" href="docs.html">Documentacao</a><a class="" href="status.html">Status</a></div>
+<a class="nav-cta" href="downloads.html">Baixar</a>
+<button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+</nav>
+</header>
+<div class="mobile-panel"><a class="" href="/">Inicio</a><a class="active" href="downloads.html">Downloads</a><a class="" href="modules.html">Modulos</a><a class="" href="changelog.html">Changelog</a><a class="" href="docs.html">Documentacao</a><a class="" href="status.html">Status</a><a href="downloads.html" style="color:var(--blue)">Baixar o IFS Client &rarr;</a></div>
+
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <div class="eyebrow">Downloads</div>
+    <h1 style="font-size:34px;margin:0 0 14px;">Baixe o IFS Client</h1>
+    <p style="color:var(--dim);max-width:65ch;">Versao mais recente assinada pelo servidor central. Se o servidor central nao estiver
+      configurado ainda, o botao abaixo explica o que falta em vez de simplesmente nao funcionar.</p>
+
+    <div class="card reveal" style="margin:28px 0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <div>
+          <span class="tag blue" data-dl-version>—</span>
+          <h3 style="margin:10px 0 4px;">IFSClient.jar</h3>
+          <p style="color:var(--dim);margin:0;font-size:14px;">Tamanho: <span data-dl-size>—</span> · SHA-256: <span class="mono" data-dl-sha style="font-size:12px;">—</span></p>
+        </div>
+        <a class="btn btn-primary" href="#" data-dl="latest" download>⬇ Baixar .jar</a>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card reveal">
+        <h3 style="margin:0 0 10px;">Atualizador (Termux / PC)</h3>
+        <p style="color:var(--dim);font-size:14px;">O programa que compila, assina e publica novas versoes. Roda local (localhost:8080).</p>
+        <a class="btn btn-ghost" href="assets/ifs_atualizador.py" download>⬇ Baixar ifs_atualizador.py</a>
+      </div>
+      <div class="card reveal">
+        <h3 style="margin:0 0 10px;">Versoes anteriores</h3>
+        <p style="color:var(--dim);font-size:14px;">Historico completo com notas de cada versao.</p>
+        <a class="btn btn-ghost" href="changelog.html">Ver changelog e versoes</a>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:24px;">
+      <h3 style="margin:0 0 12px;">Antes de instalar</h3>
+      <ul style="color:var(--dim);margin:0;padding-left:20px;font-size:14.5px;">
+        <li style="margin-bottom:8px;">Precisa do Fabric Loader instalado primeiro (o IFS Client e um mod Fabric, nao um launcher separado).</li>
+        <li style="margin-bottom:8px;">Arraste o .jar baixado pra pasta <code>mods</code> da sua instancia e abra o jogo.</li>
+        <li style="margin-bottom:8px;">Os modulos de vida infinita e TNT so fazem efeito no seu proprio mundo singleplayer.</li>
+        <li>O proxy embutido so troca o IP ao conectar; nao protege sozinho sua privacidade.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<script>wireDownloadButtons();</script>
+
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div class="brand" style="font-size:14px;"><img src="assets/logo-user.png" alt="" style="width:20px;height:20px;"> IFS Client</div>
+    <div class="foot-links">
+      <a href="downloads.html">Downloads</a>
+      <a href="modules.html">Modulos</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="docs.html">Documentacao</a>
+      <a href="status.html">Status</a>
+      <a href="#" id="foot-discord">Discord</a>
+    </div>
+  </div>
+  <div class="wrap fineprint">
+    O SITE IFS CLIENT divulga um mod independente para Minecraft feito com Fabric. Nao e afiliado a Mojang ou Microsoft.
+    Os modulos de bagunca (vida infinita, TNT Party) so fazem efeito no seu proprio mundo singleplayer.
+  </div>
+</footer>
+<script src="assets/main.js"></script>
+<script>
+ifsConfig().then(c => { if (c.discord) document.querySelectorAll('[id^="foot-discord"], .js-discord').forEach(a => a.href = c.discord); });
+</script>
+
+</body>
+</html>

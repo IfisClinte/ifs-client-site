@@ -1,0 +1,6 @@
+{
+  "worker": "",
+  "discord": "",
+  "repo": "",
+  "_comentario": "Preencha 'worker' com a URL do seu servidor central (ex: https://ifs-presence.SEUUSUARIO.workers.dev), 'discord' com o link de convite, e 'repo' com dono/nome do repositorio do GitHub. Sem isso preenchido, as paginas mostram 'nao configurado' em vez de inventar numero ou travar."
+}

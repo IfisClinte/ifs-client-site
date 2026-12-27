@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="assets/logo-user.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important;}</style></noscript>
+
+<title>Documentacao - IFS Client</title>
+<meta name="description" content="Como instalar, configurar e usar o IFS Client, com perguntas frequentes.">
+<meta property="og:title" content="Documentacao - IFS Client">
+<meta property="og:description" content="Como instalar, configurar e usar o IFS Client, com perguntas frequentes.">
+<meta property="og:image" content="assets/logo-user.png">
+</head>
+<body>
+<header class="site">
+<nav class="wrap">
+<a class="brand" href="/"><img src="assets/logo-user.png" alt=""> IFS Client</a>
+<div class="navlinks"><a class="" href="/">Inicio</a><a class="" href="downloads.html">Downloads</a><a class="" href="modules.html">Modulos</a><a class="" href="changelog.html">Changelog</a><a class="active" href="docs.html">Documentacao</a><a class="" href="status.html">Status</a></div>
+<a class="nav-cta" href="downloads.html">Baixar</a>
+<button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+</nav>
+</header>
+<div class="mobile-panel"><a class="" href="/">Inicio</a><a class="" href="downloads.html">Downloads</a><a class="" href="modules.html">Modulos</a><a class="" href="changelog.html">Changelog</a><a class="active" href="docs.html">Documentacao</a><a class="" href="status.html">Status</a><a href="downloads.html" style="color:var(--blue)">Baixar o IFS Client &rarr;</a></div>
+
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <div class="eyebrow">Documentacao</div>
+    <h1 style="font-size:34px;margin:0 0 10px;">Como instalar e usar</h1>
+
+    <div class="grid grid-2" style="margin:24px 0;">
+      <div class="card reveal">
+        <h3 style="margin:0 0 12px;">1. Instalar</h3>
+        <ol style="color:var(--dim);padding-left:20px;font-size:14.5px;">
+          <li style="margin-bottom:8px;">Instale o Fabric Loader para a sua versao do Minecraft (1.21.x).</li>
+          <li style="margin-bottom:8px;">Baixe o <a href="downloads.html">IFS Client</a> e arraste o .jar pra pasta <code>mods</code>.</li>
+          <li>Abra o jogo normalmente.</li>
+        </ol>
+      </div>
+      <div class="card reveal">
+        <h3 style="margin:0 0 12px;">2. Abrir o Hub</h3>
+        <p style="color:var(--dim);font-size:14.5px;">Dentro do jogo, o Hub do IFS reune tudo em abas: Modulos, Amigos, Proxy, Console, Mods, Temas, Construtor e Sistema.
+        Use a busca no topo do Hub pra achar qualquer modulo ou amigo rapido.</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-bottom:24px;">
+      <h3 style="margin:0 0 12px;">Vida infinita e TNT Party - leia antes de reclamar que "nao funciona"</h3>
+      <p style="color:var(--dim);font-size:14.5px;">Os dois SO fazem efeito no seu mundo <b>singleplayer de verdade</b> (hospedado por voce mesmo, sem
+      entrar em servidor de ninguem). Num servidor, quem manda na vida e nas entidades e o servidor, nao o seu cliente - entao nesse caso,
+      nada acontece, por design.</p>
+    </div>
+
+    <h2 style="font-size:24px;margin:40px 0 18px;">Perguntas frequentes</h2>
+    <details class="faq reveal"><summary>O IFS Client funciona em qualquer servidor?</summary>
+      <p>Os modulos de movimento/combate e o chat de voz funcionam em qualquer servidor Fabric compativel. Vida infinita e TNT Party so
+      funcionam no seu proprio singleplayer (veja acima).</p></details>
+    <details class="faq reveal"><summary>Como funciona a atualizacao automatica?</summary>
+      <p>O mod consulta o servidor central a cada ~30 minutos. Se houver uma versao nova, ele baixa o .jar e a assinatura, confere a
+      assinatura Ed25519 com a chave publica embutida no mod, e so entao avisa/instala. Sem assinatura valida, nada e instalado.</p></details>
+    <details class="faq reveal"><summary>O proxy embutido me deixa anonimo?</summary>
+      <p>Nao sozinho. Ele so troca o IP usado pra conectar no servidor (SOCKS5 sem senha); o login da conta Microsoft/Mojang nao passa
+      por ele. Use so proxy em que confia - ele enxerga seu trafego de jogo.</p></details>
+    <details class="faq reveal"><summary>Por que um modulo meu nao aparece na lista?</summary>
+      <p>O <a href="modules.html">catalogo de modulos</a> e gerado direto do codigo-fonte - se um modulo nao compilou numa build
+      (fica isolado automaticamente), ele nao aparece ate ser corrigido.</p></details>
+    <details class="faq reveal"><summary>Como reporto um bug?</summary>
+      <p>Entre no <a href="#" class="js-discord">Discord</a> e descreva o que aconteceu - se for um crash, anexe o arquivo
+      <code>latest.log</code> da pasta <code>.minecraft/logs</code> ou <code>crash-reports</code>.</p></details>
+  </div>
+</section>
+
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div class="brand" style="font-size:14px;"><img src="assets/logo-user.png" alt="" style="width:20px;height:20px;"> IFS Client</div>
+    <div class="foot-links">
+      <a href="downloads.html">Downloads</a>
+      <a href="modules.html">Modulos</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="docs.html">Documentacao</a>
+      <a href="status.html">Status</a>
+      <a href="#" id="foot-discord">Discord</a>
+    </div>
+  </div>
+  <div class="wrap fineprint">
+    O SITE IFS CLIENT divulga um mod independente para Minecraft feito com Fabric. Nao e afiliado a Mojang ou Microsoft.
+    Os modulos de bagunca (vida infinita, TNT Party) so fazem efeito no seu proprio mundo singleplayer.
+  </div>
+</footer>
+<script src="assets/main.js"></script>
+<script>
+ifsConfig().then(c => { if (c.discord) document.querySelectorAll('[id^="foot-discord"], .js-discord').forEach(a => a.href = c.discord); });
+</script>
+
+</body>
+</html>

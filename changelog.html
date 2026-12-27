@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="assets/logo-user.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important;}</style></noscript>
+
+<title>Changelog - IFS Client</title>
+<meta name="description" content="Historico completo de versoes do IFS Client, com as notas reais de cada lancamento.">
+<meta property="og:title" content="Changelog - IFS Client">
+<meta property="og:description" content="Historico completo de versoes do IFS Client, com as notas reais de cada lancamento.">
+<meta property="og:image" content="assets/logo-user.png">
+</head>
+<body>
+<header class="site">
+<nav class="wrap">
+<a class="brand" href="/"><img src="assets/logo-user.png" alt=""> IFS Client</a>
+<div class="navlinks"><a class="" href="/">Inicio</a><a class="" href="downloads.html">Downloads</a><a class="" href="modules.html">Modulos</a><a class="active" href="changelog.html">Changelog</a><a class="" href="docs.html">Documentacao</a><a class="" href="status.html">Status</a></div>
+<a class="nav-cta" href="downloads.html">Baixar</a>
+<button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+</nav>
+</header>
+<div class="mobile-panel"><a class="" href="/">Inicio</a><a class="" href="downloads.html">Downloads</a><a class="" href="modules.html">Modulos</a><a class="active" href="changelog.html">Changelog</a><a class="" href="docs.html">Documentacao</a><a class="" href="status.html">Status</a><a href="downloads.html" style="color:var(--blue)">Baixar o IFS Client &rarr;</a></div>
+
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <div class="eyebrow">Changelog</div>
+    <h1 style="font-size:34px;margin:0 0 10px;">Historico de versoes</h1>
+    <p style="color:var(--dim);max-width:70ch;margin:0 0 28px;">Gerado a partir do README do projeto - a partir da v1.5.0, quando o projeto
+      ganhou o nome IFS Client. Cada versao marcada "NAO TESTADO NO JOGO" no codigo-fonte original aparece sinalizada aqui tambem quando for o caso.</p>
+    <div id="cl-list"></div>
+  </div>
+</section>
+<script>
+fetch('data/changelog.json').then(r => r.json()).then(list => {
+  document.getElementById('cl-list').innerHTML = list.map(v => `
+    <div class="card reveal" style="margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="tag blue" style="font-size:13px;">v${v.versao}</span>
+        <h3 style="margin:0;font-size:17px;">${v.titulo || ''}</h3>
+      </div>
+      <ul style="color:var(--dim);margin:12px 0 0;padding-left:20px;font-size:14.5px;">
+        ${v.notas.map(n => `<li style="margin-bottom:8px;">${n}</li>`).join('')}
+      </ul>
+    </div>`).join('');
+  document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));
+});
+</script>
+
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div class="brand" style="font-size:14px;"><img src="assets/logo-user.png" alt="" style="width:20px;height:20px;"> IFS Client</div>
+    <div class="foot-links">
+      <a href="downloads.html">Downloads</a>
+      <a href="modules.html">Modulos</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="docs.html">Documentacao</a>
+      <a href="status.html">Status</a>
+      <a href="#" id="foot-discord">Discord</a>
+    </div>
+  </div>
+  <div class="wrap fineprint">
+    O SITE IFS CLIENT divulga um mod independente para Minecraft feito com Fabric. Nao e afiliado a Mojang ou Microsoft.
+    Os modulos de bagunca (vida infinita, TNT Party) so fazem efeito no seu proprio mundo singleplayer.
+  </div>
+</footer>
+<script src="assets/main.js"></script>
+<script>
+ifsConfig().then(c => { if (c.discord) document.querySelectorAll('[id^="foot-discord"], .js-discord').forEach(a => a.href = c.discord); });
+</script>
+
+</body>
+</html>

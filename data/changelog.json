@@ -1,0 +1,78 @@
+[
+ {
+  "versao": "1.5.0",
+  "titulo": "renomeado para IFS Client",
+  "notas": [
+   "Tudo que se chamava Anubis agora e **IFS Client**: pacote `com.ifs.client`, id do mod `ifs`, assets `assets/ifs`, jar `IFSClient-*.jar`, pasta do projeto `~/IFSClient`, classe `IFSClient`, comandos `IfsCommands`. O tema \"Anubis Dourado\" virou \"Dourado\".",
+   "Pode haver perda de configuracoes antigas guardadas com o nome antigo (perfis/atalhos): refaca uma vez.",
+   "Ao instalar, apague os jars antigos `AnubisClient*.jar` da pasta mods (senao ha dois mods IFS).",
+   "O validador de atualizacao aceita jars com id `ifs` ou o antigo `anubis`."
+  ]
+ },
+ {
+  "versao": "1.6.0",
+  "titulo": "amigos sem rede, ligar pra qualquer um, aviso simples de atualizacao, proxy do administrador, console",
+  "notas": [
+   "**Aba Amigos agora mostra TODO MUNDO que esta com o IFS aberto** (servidor do IFS, so WebSocket; sem precisar fixar amizade nem estar na mesma rede). Toque em **Ligar** no nome de alguem: ela recebe uma tela de **Atender / Recusar / Bloquear**. A voz so passa a existir DEPOIS que a pessoa atende, e so entre quem esta na chamada. \"Aparecer online\" pode ser desligado; \"Ocultar nick\" continua mostrando \"Anonimo\"; \"Mostrar servidor\" controla se o endereco aparece.",
+   "**Removida a aba Rede** (convite, codigo de rede, rede publica, UPnP, sementes) e o **atualizador local por codigo** (Hub > Sistema). No lugar: quando uma atualizacao assinada chega do GitHub, aparece um aviso simples na tela de titulo: **\"Nova atualizacao X - Atualizar agora / Agora nao\"**. Escolhendo \"Agora nao\", so pergunta de novo na proxima versao.",
+   "**Aba Proxy repaginada**: a lista de proxies agora e publicada pelo administrador do servidor do IFS (nao aparece em site nenhum, so dentro do mod) e cada cliente baixa e testa localmente (SOCKS5), mostrando quem funciona com a velocidade. Toque em Usar.",
+   "**Painel do administrador** (`ifs_atualizador.py`, so no seu Termux/PC): depois de montar a lista de proxies (importar arquivo, colar, ou \"Buscar no GitHub\"), um novo botao **\"Publicar proxies para todos os clientes\"** envia so os que estao funcionando para o seu servidor do IFS (Cloudflare Worker, com o `ADMIN_TOKEN` que voce configurou no `wrangler secret put`). So quem tem esse token consegue publicar.",
+   "**Nova aba Console** (Hub): uma linha de comando dentro do mod. O que comeca com `/` vai para o jogo (igual digitar no chat, ex.: `/ifs price list`). Qualquer outra coisa tenta rodar no aparelho — mas o Android mantem o app do Minecraft na propria caixinha (sandbox): isso **nao e um Termux de verdade**, nao instala pacotes nem clona repositorios do GitHub, so roda o pouco que ja esta dentro do app. Para instalar algo de verdade, continue usando o Termux separadamente.",
+   "NAO TESTADO NO JOGO (testei a logica de presenca/chamada/voz-por-servidor e o teste de proxy fora do jogo, contra uma copia real do servidor). Voce precisa publicar o `tools/presence-worker/worker.js` atualizado (mesmo Cloudflare Worker; rode `wrangler deploy` de novo) e configurar o `ADMIN_TOKEN` se ainda nao tiver."
+  ]
+ },
+ {
+  "versao": "1.6.1",
+  "titulo": "corrige o importador de proxy e reforma o painel do Termux",
+  "notas": [
+   "**Corrigido**: ao importar uma lista de proxy, só eram testados os primeiros 500 IPs da lista (silenciosamente). Com listas grandes (ex.: 15 mil linhas), isso podia dar \"nenhum proxy funcionando\" mesmo havendo proxies bons mais à frente na lista. Agora testa até 8000 por vez, mostra quantos tinha no total e vai logando o progresso (quantos testados, quantos funcionando) em vez de ficar quieto.",
+   "**Painel do atualizador (localhost:8080) reorganizado**: log/status agora fica no topo (sem precisar descer a tela), cada card tem um título curto e uma explicação de uma linha por campo, opções avançadas (pasta mods, endereço, GitHub, importar lista, buscar no GitHub) ficam escondidas atrás de \"Avançado\"/toque pra abrir, botões maiores pra usar no celular, lista de proxies com indicador verde/vermelho de quem funciona.",
+   "Pedido de \"vida infinita\" + travar conectado em servidores disparando TNT sem parar: a parte de vida infinita é um módulo de cliente comum e pode ser feita se você quiser; a parte de ficar conectado em servidores soltando TNT sem parar é uma ferramenta de lag/crash de servidor e não entra no cliente."
+  ]
+ },
+ {
+  "versao": "1.6.2",
+  "titulo": "Vida infinita (so no seu singleplayer)",
+  "notas": [
+   "Novo modulo **InfiniteHealth** (Hub > Modulos > Utility): mantem vida e ar sempre cheios. So funciona de verdade no seu mundo singleplayer (ali o \"servidor\" roda dentro do proprio jogo). Em servidor de outra pessoa quem manda na vida real e o servidor; ligar isso la nao da invencibilidade de verdade, por isso eu nao implementei nada pra multiplayer.",
+   "NAO entrou: um modulo que fica conectado em varios servidores soltando TNT sem parar. Isso e uma ferramenta de lag/crash de servidor de terceiro e nao faz parte do IFS Client."
+  ]
+ },
+ {
+  "versao": "1.6.3",
+  "titulo": "proxy direto na tela de Multijogador",
+  "notas": [
+   "**Botao \"Proxy\" na tela de Multijogador** (cantinho superior direito): abre a mesma lista de proxies publicada pelo administrador, testa na hora e deixa voce usar ou desligar, sem precisar abrir o Hub antes de conectar.",
+   "**Removido do painel do Termux**: o campo de adicionar proxy avulso (digitar IP:porta um por um) e a importacao de lista por arquivo/colar. Ficou so a busca automatica no GitHub e a publicacao para todos os clientes. Quem ja tinha proxies salvos continua com eles (so sumiu o jeito de adicionar manualmente).",
+   "NAO TESTADO NO JOGO (mixin novo na tela de Multijogador). Se a injecao falhar por causa de alguma mudanca de versao do Minecraft, o botao so nao aparece; o resto do jogo continua normal."
+  ]
+ },
+ {
+  "versao": "1.6.4",
+  "titulo": "TntParty (bagunca de TNT, so no seu mundo)",
+  "notas": [
+   "Novo modulo **TntParty** (Hub > Modulos > Utility): de tempos em tempos, aparece um TNT aceso perto/acima de voce e explode. So no seu mundo singleplayer (mesma logica do InfiniteHealth - num servidor de outra pessoa quem manda e o servidor, entao aqui nao faz nada). Nao conecta em servidor nenhum, so cria a entidade no seu mundo local.",
+   "O TntParty sozinho NAO te protege da explosao - ligue junto com o **InfiniteHealth** se nao quiser morrer. Configuravel: intervalo, raio ao redor de voce e quantos TNT podem existir ao mesmo tempo (pra nao travar o jogo)."
+  ]
+ },
+ {
+  "versao": "1.6.5",
+  "titulo": "corrige o crash real do Hub (log que voce mandou)",
+  "notas": [
+   "**Corrigido um crash de verdade**, confirmado pelo `latest.log`/relatorio de crash que voce enviou: `ArrayIndexOutOfBoundsException: Index 7 out of bounds for length 7` dentro do Hub, ao desenhar os icones das abas. A causa: quando as abas Proxy e Console foram adicionadas (v1.6.0), a lista de nomes das abas (`TABS`) passou a ter 8 itens, mas a lista dos icones de cada aba (`TAB_ICONS`) ficou esquecida com so 7 - entao ao tentar desenhar o icone da 8a aba (indice 7), o jogo travava com esse erro. Agora `TAB_ICONS` tem 8 entradas (a aba Console reusa o icone de cubo, ja que nao existe um icone proprio pra ela ainda).",
+   "Essa e a primeira correcao deste projeto confirmada contra um crash real no seu aparelho, nao so testada no sandbox aqui - obrigado por mandar o log, foi o que permitiu achar isso. Se o Hub ainda travar ou algo parecer errado ao trocar de aba, me manda o log de novo."
+  ]
+ },
+ {
+  "versao": "1.6.6",
+  "titulo": "corrige a busca do Hub, simplifica textos tecnicos, mostra info do servidor e traz de volta o importar de lista",
+  "notas": [
+   "**Corrigido um bug real**: a caixa de busca no topo do Hub (e o botao de trocar tema do lado) nunca respondia ao toque. A causa: o codigo que registra onde dar os cliques tinha um filtro pensado pra nao clicar em itens rolados pra fora da tela dentro de cada aba, mas esse filtro tambem pegava a caixa de busca e o botao de tema, que ficam FORA da area com rolagem (no cabecalho) - entao o clique nunca era registrado. Agora os dois respondem.",
+   "**Textos tecnicos simplificados**: a aba Sistema nao mostra mais a palavra \"GitHub\" (virou so \"ATUALIZACOES\") e a secao da IA do construtor nao mostra mais \"API\" nem \"chave\" (virou \"codigo de acesso\").",
+   "**Nova secao SERVIDOR (Hub > Sistema)**: mostra o nome/marca do servidor em que voce esta (info publica) e um botao \"Ver plugins (/plugins)\" que manda o comando /plugins pro servidor e mostra a resposta organizada na tela (a mesma coisa que apareceria no seu chat, so que nao some rolando). So funciona se o servidor responder esse comando; nao verifica versao nem falha de seguranca de plugin nenhum - isso nao faz parte do IFS Client.",
+   "**Painel do Termux (ifs_atualizador.py)**: trouxe de volta a opcao de importar sua propria lista de proxy (arquivo .txt ou colar o texto), que tinha sido tirada numa versao anterior. Continua tambem a busca automatica no GitHub e a publicacao para todo mundo.",
+   "Sobre vida infinita e TntParty nao estarem funcionando: os dois SO fazem efeito no seu mundo singleplayer de verdade (aquele que voce mesmo hospeda, sem entrar em servidor de ninguem, nem winmc.net nem outro). Se voce testou conectado a um servidor, e esperado que nada aconteca - o servidor manda na vida e nas entidades, nao o seu cliente. Revisei o codigo dos dois e nao achei bug: se voce testou no seu singleplayer mesmo e continuou sem funcionar, manda o log de novo que eu olho com mais calma.",
+   "NAO TESTADO NO JOGO (como sempre, exceto a correcao do crash da v1.6.5): a busca, a secao SERVIDOR e o importar de lista ainda precisam ser confirmados no seu aparelho."
+  ]
+ }
+]

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="assets/logo-user.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important;}</style></noscript>
+
+<title>Modulos - IFS Client</title>
+<meta name="description" content="Catalogo completo dos modulos do IFS Client, com categoria, descricao e onde cada um funciona.">
+<meta property="og:title" content="Modulos - IFS Client">
+<meta property="og:description" content="Catalogo completo dos modulos do IFS Client, com categoria, descricao e onde cada um funciona.">
+<meta property="og:image" content="assets/logo-user.png">
+</head>
+<body>
+<header class="site">
+<nav class="wrap">
+<a class="brand" href="/"><img src="assets/logo-user.png" alt=""> IFS Client</a>
+<div class="navlinks"><a class="" href="/">Inicio</a><a class="" href="downloads.html">Downloads</a><a class="active" href="modules.html">Modulos</a><a class="" href="changelog.html">Changelog</a><a class="" href="docs.html">Documentacao</a><a class="" href="status.html">Status</a></div>
+<a class="nav-cta" href="downloads.html">Baixar</a>
+<button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+</nav>
+</header>
+<div class="mobile-panel"><a class="" href="/">Inicio</a><a class="" href="downloads.html">Downloads</a><a class="active" href="modules.html">Modulos</a><a class="" href="changelog.html">Changelog</a><a class="" href="docs.html">Documentacao</a><a class="" href="status.html">Status</a><a href="downloads.html" style="color:var(--blue)">Baixar o IFS Client &rarr;</a></div>
+
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <div class="eyebrow">Modulos</div>
+    <h1 style="font-size:34px;margin:0 0 10px;">Catalogo de modulos</h1>
+    <p style="color:var(--dim);max-width:70ch;margin:0 0 24px;">Extraido direto do codigo-fonte do mod (nenhum modulo aqui e inventado).
+      Use a busca ou filtre por categoria.</p>
+    <input class="search reveal" id="mod-search" placeholder="Buscar modulo (ex: flight, proxy, tnt)...">
+    <div class="pill-row reveal" id="mod-filters" style="margin:16px 0 28px;"></div>
+    <div class="grid grid-3" id="mod-grid"></div>
+    <p id="mod-empty" style="display:none;color:var(--dim);">Nenhum modulo encontrado.</p>
+  </div>
+</section>
+<script>
+let MODS = [];
+function renderMods(filterCat, q) {
+  const grid = document.getElementById('mod-grid');
+  const list = MODS.filter(m =>
+    (!filterCat || filterCat === 'Todos' || m.categoria === filterCat) &&
+    (!q || (m.nome + m.descricao).toLowerCase().includes(q.toLowerCase())));
+  document.getElementById('mod-empty').style.display = list.length ? 'none' : 'block';
+  grid.innerHTML = list.map(m => `
+    <div class="card hoverable reveal in">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+        <h3 style="margin:0;font-size:17px;">${m.nome}</h3>
+        <span class="tag blue">${m.categoria}</span>
+      </div>
+      <p style="color:var(--dim);font-size:14px;margin:10px 0 0;">${m.descricao}</p>
+      ${m.so_singleplayer ? '<span class="tag" style="margin-top:10px;display:inline-block;">So funciona no seu singleplayer</span>' : ''}
+    </div>`).join('');
+}
+fetch('data/modules.json').then(r => r.json()).then(data => {
+  MODS = data;
+  const cats = ['Todos', ...new Set(data.map(m => m.categoria))];
+  document.getElementById('mod-filters').innerHTML = cats.map((c,i) =>
+    `<button class="pill${i===0?' active':''}" data-cat="${c}">${c}</button>`).join('');
+  document.querySelectorAll('#mod-filters .pill').forEach(p => p.addEventListener('click', () => {
+    document.querySelectorAll('#mod-filters .pill').forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+    renderMods(p.dataset.cat, document.getElementById('mod-search').value);
+  }));
+  document.getElementById('mod-search').addEventListener('input', e => {
+    const activeCat = document.querySelector('#mod-filters .pill.active')?.dataset.cat;
+    renderMods(activeCat, e.target.value);
+  });
+  renderMods('Todos', '');
+});
+</script>
+
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div class="brand" style="font-size:14px;"><img src="assets/logo-user.png" alt="" style="width:20px;height:20px;"> IFS Client</div>
+    <div class="foot-links">
+      <a href="downloads.html">Downloads</a>
+      <a href="modules.html">Modulos</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="docs.html">Documentacao</a>
+      <a href="status.html">Status</a>
+      <a href="#" id="foot-discord">Discord</a>
+    </div>
+  </div>
+  <div class="wrap fineprint">
+    O SITE IFS CLIENT divulga um mod independente para Minecraft feito com Fabric. Nao e afiliado a Mojang ou Microsoft.
+    Os modulos de bagunca (vida infinita, TNT Party) so fazem efeito no seu proprio mundo singleplayer.
+  </div>
+</footer>
+<script src="assets/main.js"></script>
+<script>
+ifsConfig().then(c => { if (c.discord) document.querySelectorAll('[id^="foot-discord"], .js-discord').forEach(a => a.href = c.discord); });
+</script>
+
+</body>
+</html>
